@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "report_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "audit_date": "2026-07-16",
+  "summary": {
+    "overall_assessment": "The cited number is materially contradicted by the source.",
+    "methodology_note": "Confidence describes the citation-match judgment, not whether a forecast will occur."
+  },
+  "findings": [
+    {
+      "citation_id": "cite-001",
+      "source_id": "src-001",
+      "url": "https://example.com/forecast",
+      "claim": "The forecast is 31–38%.",
+      "checked_url": null,
+      "access": {
+        "status": "open",
+        "http_status": 200,
+        "detail": "The exact page was readable without authentication."
+      },
+      "support": {
+        "status": "contradicted",
+        "source_says": "The forecast is 13–18%.",
+        "gap": "The report transposes the range and overstates the forecast."
+      },
+      "evidence_type": "forecast",
+      "confidence": {
+        "level": "high",
+        "rationale": "The numeric mismatch is explicit on the directly accessible page."
+      },
+      "notes": []
+    }
+  ]
+}

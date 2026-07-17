@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fact Check Report"
+  short_description: "Audit linked claims and render evidence reports"
+  default_prompt: "Use $fact-check-report to audit every linked claim in this Markdown report and generate a deterministic interactive HTML review."

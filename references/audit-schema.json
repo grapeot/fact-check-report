@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/grapeot/fact-check-report/blob/main/references/audit-schema.json",
+  "title": "Fact Check Report Audit Ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "report_sha256", "audit_date", "summary", "findings"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "report_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "audit_date": {"type": "string", "format": "date"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overall_assessment", "methodology_note"],
+      "properties": {
+        "overall_assessment": {"type": "string", "minLength": 1},
+        "methodology_note": {"type": "string", "minLength": 1}
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["citation_id", "source_id", "url", "claim", "access", "support", "evidence_type", "confidence"],
+        "properties": {
+          "citation_id": {"type": "string", "pattern": "^cite-[0-9]{3,}$"},
+          "source_id": {"type": "string", "pattern": "^src-[0-9]{3,}$"},
+          "url": {"type": "string", "pattern": "^https?://"},
+          "claim": {"type": "string", "minLength": 1},
+          "checked_url": {"type": ["string", "null"], "pattern": "^https?://"},
+          "access": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "http_status", "detail"],
+            "properties": {
+              "status": {"enum": ["open", "partial_paywall", "paywalled", "access_controlled", "bot_blocked", "broken", "not_checked"]},
+              "http_status": {"type": ["integer", "null"], "minimum": 100, "maximum": 599},
+              "detail": {"type": "string", "minLength": 1}
+            }
+          },
+          "support": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "source_says", "gap"],
+            "properties": {
+              "status": {"enum": ["full", "partial", "none", "contradicted", "not_verifiable"]},
+              "source_says": {"type": "string", "minLength": 1},
+              "gap": {"type": "string", "minLength": 1}
+            }
+          },
+          "evidence_type": {"enum": ["primary_fact", "secondary_fact", "derived_calculation", "attributed_statement", "forecast", "opinion", "allegation", "author_inference", "mixed"]},
+          "confidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["level", "rationale"],
+            "properties": {
+              "level": {"enum": ["high", "medium", "low"]},
+              "rationale": {"type": "string", "minLength": 1}
+            }
+          },
+          "notes": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    }
+  }
+}
+
